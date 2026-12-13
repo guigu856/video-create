@@ -1,5 +1,40 @@
 # video-create
 
+**A local video-creation system built for coding agents** — Codex, Claude Code, and Cursor.
+
+video-create packages rules & skills, an MCP protocol layer, deterministic media
+analysis, and standalone components (downloader, asset fetching, local editor,
+FFmpeg rendering) into one repository, so an agent can study reference videos,
+build a searchable knowledge base from them, and drive a real editing pipeline
+instead of guessing.
+
+## Highlights
+
+- **Agent plugin (MCP)** — ships `.codex-plugin` and `.claude-plugin` manifests;
+  exposes rules, skills, and schemas to the host agent on demand via a context catalog
+- **Reference-video analysis** — unified SourceMedia model with real PTS, frame
+  extraction, contact sheets, waveforms, and audio-event candidates
+- **Knowledge storage & retrieval** — evidence bundles with hash closure, atomic
+  LanceDB publishing, and offline Chinese semantic search
+- **Standalone components** — video downloader, asset fetching with source/license
+  tracking, and a browser-based multi-track editor (Python API + CLI + HTTP API,
+  FFmpeg export)
+- **Tested** — 100 Python modules with 40 test files covering the plugin,
+  analysis, and knowledge layers
+
+## Status
+
+The reference-study and knowledge pipeline is implemented end to end.
+Original-creation orchestration is in progress; the downloader, asset fetching,
+and local editor are usable independently today. See the Chinese documentation
+below for the detailed capability matrix.
+
+## License
+
+MIT
+
+---
+
 面向 Codex、Claude Code、Cursor 等 Agent 的本地视频创作系统。项目把规则与 Skills、MCP
 协议层、确定性分析能力以及下载、素材获取、剪辑和渲染组件放在同一仓库中。
 
